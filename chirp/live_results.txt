@@ -1,0 +1,603 @@
+LIVE RESULTS, 27 December 2026 (local time)
+Tested through my API against chirp.clerix.io. Post times are UTC.
+
+======================================================================
+SUMMARY
+======================================================================
+
+Lookup speed
+  about 16:20  200 of 200 in  5.2 s   about 38/s  (copied from my terminal)
+  16:44        198 of 200 in 22.0 s   probably sessions still opening
+  16:49        200 of 200 in 26.2 s   probably sessions still opening
+  16:49        200 of 200 in 11.8 s   about 17/s, next to a paging run
+  16:53        600 lookups, cut off: the key expired and I stopped the API
+               310 ok, 37 x 502, 37 x 500, 216 no connection
+  20/s was reached once, in a short run. It isn't proven for longer.
+
+Search speed
+  16:44        6 of 6 in 1.8 s
+  16:49        6 of 6 in 2.0 s
+
+Paging "weather"
+  400 posts on 20 pages, all unique, then Chirp stops (it reports 4729)
+
+Filters
+  257  Amsterdam
+  158  Amsterdam, min_likes=1000
+    9  Amsterdam, since=1767000000
+  248  Amsterdam, until=1767000000   (9 + 248 = 257)
+  194  #anime
+    9  Madrid + #anime
+ 4580  "weather", until=1767000000   (4729 without it)
+
+Failed runs
+  16:42  a version with a different device profile per proxy. Every reply was
+         fake: 0 of 200 lookups, 0 of 6 searches, paging stopped at page 1
+  16:47  one lookup, also fake data
+
+======================================================================
+FIND IDS: what one lookup returns
+======================================================================
+
+Request:  GET /lookup?q=w
+Answer:   every place, hashtag and person Chirp suggests for "w"
+
+  type         id  name
+  place       112  Warsaw  (316 posts)
+  hashtag   23214  #wine  (229 posts)
+  hashtag   62596  #wildlife  (233 posts)
+  hashtag   41734  #weekend  (180 posts)
+  user       5003  @weather_language3
+  user       5015  @weather_opera15
+  user       5023  @worth_sleep23
+
+Place and hashtag ids can be searched, for example /search?place_id=112 for
+Warsaw. Chirp has no search by person that I could find.
+
+The speed runs in the summary sent a different made-up word each time (a1,
+a2, ...). They saved only the status codes and the time, not the answers.
+
+======================================================================
+PAGING "weather"
+======================================================================
+
+First run (interrupted)
+  16:44:47  page  1   20 posts,  20 unique
+  16:44:47  page  2   40 posts,  40 unique
+  16:44:47  page  3   60 posts,  60 unique
+  16:44:48  page  4   80 posts,  80 unique
+  16:44:48  page  5  100 posts, 100 unique
+  16:45:26  page  6  120 posts, 120 unique
+  16:45:26  page  7  140 posts, 140 unique
+  16:45:26  page  8  160 posts, 160 unique
+  16:45:50  page  9  180 posts, 180 unique
+  16:45:50  page 10  200 posts, 200 unique
+  16:45:50  page 11  220 posts, 220 unique
+  16:45:50  page 12  240 posts, 240 unique
+  16:45:50  page 13  260 posts, 260 unique
+
+Second run (complete)
+  16:49:44  page  1   20 posts,  20 unique
+  16:49:45  page  2   40 posts,  40 unique
+  16:49:46  page  3   60 posts,  60 unique
+  16:49:47  page  4   80 posts,  80 unique
+  16:49:48  page  5  100 posts, 100 unique
+  16:50:19  page  6  120 posts, 120 unique
+  16:50:20  page  7  140 posts, 140 unique
+  16:50:21  page  8  160 posts, 160 unique
+  16:50:49  page  9  180 posts, 180 unique
+  16:50:50  page 10  200 posts, 200 unique
+  16:50:54  page 11  220 posts, 220 unique
+  16:50:56  page 12  240 posts, 240 unique
+  16:50:57  page 13  260 posts, 260 unique
+  16:51:25  page 14  280 posts, 280 unique
+  16:51:26  page 15  300 posts, 300 unique
+  16:51:27  page 16  320 posts, 320 unique
+  16:51:59  page 17  340 posts, 340 unique
+  16:52:01  page 18  360 posts, 360 unique
+  16:52:24  page 19  380 posts, 380 unique
+  16:52:27  page 20  400 posts, 400 unique
+  16:52:27  reached the end
+
+======================================================================
+SEARCHES (16:44 and 16:49 returned the same posts)
+======================================================================
+
+--- Amsterdam (place_id=120)
+    257 posts in total, first 20:
+
+  2025-12-31 13:22  @morning_anime195  (Amsterdam)  id 1031101
+    Not gonna lie, cheap hidden here great amazing minute every fast place great weather closed #cycling #island #vinyl
+    likes 59, replies 3, reposts 1, impressions 1755
+
+  2025-12-31 04:46  @recommend_protest187  (Amsterdam)  id 1020294
+    Mood: closed busy together view morning planning worth around early rough amazing
+    likes 6876, replies 380, reposts 544, impressions 218872
+
+  2025-12-31 02:48  @trip_sourdough380  (Amsterdam)  id 1031361
+    Reminder: story downtown opened pricey worth busy local
+    likes 12, replies 0, reposts 0, impressions 444
+
+  2025-12-31 00:40  @huge_gym169  (Amsterdam)  id 1023950
+    Just fresh friends fast next trip old weird update hidden found huge moment #sourdough
+    likes 6361, replies 211, reposts 177, impressions 113221
+
+  2025-12-31 00:08  @pricey_minimal131  (Amsterdam)  id 1007378
+    Mood: empty morning thinking smooth view huge night view slow together #tea #language
+    likes 3514, replies 32, reposts 53, impressions 82783
+
+  2025-12-30 19:29  @fresh_tattoo378  (Amsterdam)  id 1000863
+    Not gonna lie, downtown found crowd night story new ticket early review #coworking #surf
+    likes 603, replies 7, reposts 71, impressions 19774
+
+  2025-12-30 12:24  @hidden_rustlang239  (Amsterdam)  id 1028139
+    Okay so pricey wandering fast minute thinking #coffee #nomad
+    likes 869, replies 46, reposts 22, impressions 12346
+
+  2025-12-29 20:14  @old_market125  (Amsterdam)  id 1020687
+    Hot take: new little every today empty #exam
+    likes 373, replies 7, reposts 23, impressions 12268
+
+  2025-12-29 19:30  @again_harbor24  (Amsterdam)  id 1002969
+    Hot take: crowd tiny tried busy together review place amazing downtown night gem quiet #kitchen #rooftop
+    likes 107, replies 3, reposts 9, impressions 3579
+
+  2025-12-28 14:58  @friends_rugby232  (Amsterdam)  id 1032532
+    Mood: new opened tiny around tried best weather #chess #pizza
+    likes 2707, replies 169, reposts 288, impressions 97571
+
+  2025-12-28 04:26  @old_tea385  (Amsterdam)  id 1008157
+    PSA: again someone great near crowd #rain
+    likes 1361, replies 100, reposts 95, impressions 21778
+
+  2025-12-28 01:51  @queue_padel203  (Amsterdam)  id 1039840
+    Not gonna lie, trip ticket morning hidden near someone gem queue empty today #climbing #poetry
+    likes 449, replies 5, reposts 9, impressions 12156
+
+  2025-12-27 20:10  @someone_recipe386  (Amsterdam)  id 1011762
+    Reminder: night slow friends together cheap near new night wandering review
+    likes 21230, replies 1553, reposts 870, impressions 672177
+
+  2025-12-27 19:20  @night_street126  (Amsterdam)  id 1000127
+    Hot take: place closed late thread warm huge
+    likes 9800, replies 752, reposts 783, impressions 235222
+
+  2025-12-27 16:31  @hidden_rustlang239  (Amsterdam)  id 1013403
+    Just rough here rough found someone recommend found best
+    likes 32, replies 1, reposts 2, impressions 448
+
+  2025-12-27 15:54  @ever_sushi94  (Amsterdam)  id 1022124
+    Update: new here great tiny view trip #climate
+    likes 8607, replies 71, reposts 263, impressions 99277
+
+  2025-12-27 07:02  @weather_orchestra68  (Amsterdam)  id 1029079
+    PSA: amazing gem update found wandering moment recommend warm ever #retro #forest
+    likes 6272, replies 307, reposts 205, impressions 227587
+
+  2025-12-27 00:29  @lost_barber358  (Amsterdam)  id 1004212
+    PSA: moving cold fresh minute about again huge busy local local gem fast #coffee #golf
+    likes 2770, replies 145, reposts 256, impressions 90821
+
+  2025-12-27 00:10  @perfect_gym381  (Amsterdam)  id 1008549
+    Okay so wandering closed honestly tried little worth morning update again fast downtown #campus #devops #coffee
+    likes 5091, replies 104, reposts 542, impressions 137162
+
+  2025-12-26 17:14  @together_minimal276  (Amsterdam)  id 1015678
+    Quick one: update opened cheap trip opened smooth moment again weather near #sourdough
+    likes 19788, replies 648, reposts 2359, impressions 401968
+
+
+--- #anime (hashtag_id=72314)
+    194 posts in total, first 20:
+
+  2025-12-31 17:18  @perfect_vintage244  (no place)  id 1012279
+    Quick one: lost late hidden tiny minute slow little view great near new #anime #bikelane
+    likes 16305, replies 1221, reposts 843, impressions 413583
+
+  2025-12-31 14:58  @review_island277  (Madrid)  id 1031182
+    PSA: place empty old quiet trip #anime
+    likes 3596, replies 21, reposts 257, impressions 64576
+
+  2025-12-29 14:19  @amazing_orchestra41  (Lisbon)  id 1007111
+    Reminder: weather moment again here best found every #books #travel #anime
+    likes 19178, replies 1409, reposts 482, impressions 547344
+
+  2025-12-29 07:30  @near_craftbeer74  (no place)  id 1001803
+    PSA: new closed morning thread friends ticket best here morning weather gem #anime #vinyl
+    likes 9712, replies 529, reposts 21, impressions 171131
+
+  2025-12-29 06:18  @minute_weekend349  (no place)  id 1009449
+    PSA: tried ever review planning tiny tiny empty downtown someone #anime #harbor #ramen
+    likes 20, replies 0, reposts 1, impressions 659
+
+  2025-12-28 02:32  @cold_rain248  (Edinburgh)  id 1015240
+    Quick one: recommend about here near found about every crowd #cocktail #anime #football
+    likes 57, replies 0, reposts 2, impressions 1988
+
+  2025-12-27 07:13  @little_robots95  (no place)  id 1003032
+    Honest review: local new quiet wandering worth lost cold update night old #anime #airport
+    likes 1299, replies 70, reposts 130, impressions 15848
+
+  2025-12-27 06:15  @morning_snow150  (Madrid)  id 1027425
+    Quick one: hidden best again morning wandering new night old story thread view great #anime
+    likes 6180, replies 449, reposts 629, impressions 181738
+
+  2025-12-26 18:33  @thinking_gelato73  (no place)  id 1019454
+    Honest review: minute local together moment fast cold cheap local #anime #stretch #climbing
+    likes 2862, replies 152, reposts 251, impressions 68882
+
+  2025-12-26 04:32  @opened_rugby177  (no place)  id 1024566
+    Honest review: view around pricey found pricey found lost together story #coffee #cycling #anime
+    likes 1510, replies 82, reposts 53, impressions 15364
+
+  2025-12-25 08:24  @worth_sleep23  (Barcelona)  id 1023315
+    Just weird trip tiny around pricey #poetry #anime
+    likes 13017, replies 140, reposts 1108, impressions 239982
+
+  2025-12-25 06:21  @worth_sushi374  (no place)  id 1035551
+    Okay so again weather fresh new found update little someone opened perfect huge ticket #climate #pottery #anime
+    likes 225, replies 7, reposts 8, impressions 2026
+
+  2025-12-25 05:09  @cheap_street228  (Miami)  id 1020922
+    Just downtown slow old pricey lost update found #rustlang #anime
+    likes 2528, replies 159, reposts 295, impressions 22476
+
+  2025-12-24 14:11  @local_gym53  (no place)  id 1024645
+    Update: downtown best tried late lost new #anime
+    likes 210, replies 1, reposts 4, impressions 6070
+
+  2025-12-24 09:04  @every_design98  (Rome)  id 1028286
+    Just queue moment perfect little view ticket weird friends quiet #anime #mountain
+    likes 378, replies 4, reposts 15, impressions 6343
+
+  2025-12-24 02:44  @quiet_vegan172  (Budapest)  id 1002919
+    Reminder: fast gem minute today early review local near gem #anime
+    likes 0, replies 0, reposts 0, impressions 296
+
+  2025-12-23 03:50  @ever_rain297  (Lisbon)  id 1038935
+    PSA: tiny empty warm opened quiet empty gem story #anime #travel
+    likes 0, replies 0, reposts 0, impressions 139
+
+  2025-12-23 00:36  @here_security222  (Madrid)  id 1020246
+    Hot take: warm closed late about moment someone closed best wandering tiny #anime
+    likes 19452, replies 1348, reposts 1395, impressions 170026
+
+  2025-12-22 23:27  @late_train315  (Lisbon)  id 1016329
+    Quick one: moment busy classic weird pricey classic someone morning downtown planning cheap #anime #techno
+    likes 842, replies 63, reposts 53, impressions 26076
+
+  2025-12-22 09:48  @every_birds331  (Warsaw)  id 1008363
+    Honest review: morning pricey night planning great around found old together ticket classic #guitar #anime
+    likes 17605, replies 756, reposts 102, impressions 195238
+
+
+--- Madrid + #anime (place_id=102, hashtag_id=72314)
+    9 posts in total, first 9:
+
+  2025-12-31 14:58  @review_island277  (Madrid)  id 1031182
+    PSA: place empty old quiet trip #anime
+    likes 3596, replies 21, reposts 257, impressions 64576
+
+  2025-12-27 06:15  @morning_snow150  (Madrid)  id 1027425
+    Quick one: hidden best again morning wandering new night old story thread view great #anime
+    likes 6180, replies 449, reposts 629, impressions 181738
+
+  2025-12-23 00:36  @here_security222  (Madrid)  id 1020246
+    Hot take: warm closed late about moment someone closed best wandering tiny #anime
+    likes 19452, replies 1348, reposts 1395, impressions 170026
+
+  2025-11-29 05:34  @crowd_privacy81  (Madrid)  id 1039736
+    Not gonna lie, ticket story warm fresh view recommend found slow best #anime #solar
+    likes 1326, replies 27, reposts 89, impressions 21230
+
+  2025-11-25 15:08  @early_techno284  (Madrid)  id 1021991
+    Okay so amazing recommend little worth review someone #wildlife #anime
+    likes 218, replies 7, reposts 12, impressions 7363
+
+  2025-11-09 20:41  @tiny_recycling42  (Madrid)  id 1039235
+    Honest review: ever busy hidden view pricey trip classic lost ticket crowd pricey opened #anime #swim
+    likes 2001, replies 78, reposts 182, impressions 23171
+
+  2025-11-04 12:02  @planning_snow107  (Madrid)  id 1025682
+    Not gonna lie, around quiet queue hidden moving #running #anime
+    likes 1264, replies 73, reposts 142, impressions 46773
+
+  2025-10-30 19:16  @busy_terrace275  (Madrid)  id 1018875
+    Hot take: next weather planning fast together thread together closed thinking trip #anime
+    likes 6340, replies 361, reposts 590, impressions 195463
+
+  2025-10-25 09:52  @amazing_housing221  (Madrid)  id 1007687
+    Just fresh great downtown someone queue early story quiet downtown early next warm #anime #terrace #books
+    likes 2, replies 0, reposts 0, impressions 254
+
+
+--- Amsterdam, min_likes=1000
+    158 posts in total, first 20:
+
+  2025-12-31 04:46  @recommend_protest187  (Amsterdam)  id 1020294
+    Mood: closed busy together view morning planning worth around early rough amazing
+    likes 6876, replies 380, reposts 544, impressions 218872
+
+  2025-12-31 00:40  @huge_gym169  (Amsterdam)  id 1023950
+    Just fresh friends fast next trip old weird update hidden found huge moment #sourdough
+    likes 6361, replies 211, reposts 177, impressions 113221
+
+  2025-12-31 00:08  @pricey_minimal131  (Amsterdam)  id 1007378
+    Mood: empty morning thinking smooth view huge night view slow together #tea #language
+    likes 3514, replies 32, reposts 53, impressions 82783
+
+  2025-12-28 14:58  @friends_rugby232  (Amsterdam)  id 1032532
+    Mood: new opened tiny around tried best weather #chess #pizza
+    likes 2707, replies 169, reposts 288, impressions 97571
+
+  2025-12-28 04:26  @old_tea385  (Amsterdam)  id 1008157
+    PSA: again someone great near crowd #rain
+    likes 1361, replies 100, reposts 95, impressions 21778
+
+  2025-12-27 20:10  @someone_recipe386  (Amsterdam)  id 1011762
+    Reminder: night slow friends together cheap near new night wandering review
+    likes 21230, replies 1553, reposts 870, impressions 672177
+
+  2025-12-27 19:20  @night_street126  (Amsterdam)  id 1000127
+    Hot take: place closed late thread warm huge
+    likes 9800, replies 752, reposts 783, impressions 235222
+
+  2025-12-27 15:54  @ever_sushi94  (Amsterdam)  id 1022124
+    Update: new here great tiny view trip #climate
+    likes 8607, replies 71, reposts 263, impressions 99277
+
+  2025-12-27 07:02  @weather_orchestra68  (Amsterdam)  id 1029079
+    PSA: amazing gem update found wandering moment recommend warm ever #retro #forest
+    likes 6272, replies 307, reposts 205, impressions 227587
+
+  2025-12-27 00:29  @lost_barber358  (Amsterdam)  id 1004212
+    PSA: moving cold fresh minute about again huge busy local local gem fast #coffee #golf
+    likes 2770, replies 145, reposts 256, impressions 90821
+
+  2025-12-27 00:10  @perfect_gym381  (Amsterdam)  id 1008549
+    Okay so wandering closed honestly tried little worth morning update again fast downtown #campus #devops #coffee
+    likes 5091, replies 104, reposts 542, impressions 137162
+
+  2025-12-26 17:14  @together_minimal276  (Amsterdam)  id 1015678
+    Quick one: update opened cheap trip opened smooth moment again weather near #sourdough
+    likes 19788, replies 648, reposts 2359, impressions 401968
+
+  2025-12-26 13:15  @weird_salad124  (Amsterdam)  id 1000434
+    Reminder: review hidden early found worth here weird little again wandering about great #hotel
+    likes 8668, replies 255, reposts 119, impressions 286860
+
+  2025-12-25 10:01  @moving_solar186  (Amsterdam)  id 1031049
+    Just every rough morning weather today slow planning #books
+    likes 10010, replies 642, reposts 1150, impressions 359286
+
+  2025-12-23 16:23  @worth_hotel328  (Amsterdam)  id 1038644
+    Hot take: queue busy thread hidden moving together fresh queue someone planning tiny perfect #beach #brunch
+    likes 16476, replies 291, reposts 601, impressions 186470
+
+  2025-12-23 12:10  @little_metro71  (Amsterdam)  id 1031123
+    Hot take: here slow local fast view opened tried fresh quiet #rugby
+    likes 2033, replies 38, reposts 109, impressions 19475
+
+  2025-12-23 01:02  @closed_wine7  (Amsterdam)  id 1039354
+    Hot take: hidden hidden great queue empty ticket place gem gem view busy weird
+    likes 10823, replies 52, reposts 962, impressions 159027
+
+  2025-12-23 00:00  @great_pottery299  (Amsterdam)  id 1032018
+    Reminder: smooth smooth fast thread together opened weird great queue smooth empty
+    likes 1327, replies 55, reposts 29, impressions 17525
+
+  2025-12-22 18:19  @cold_mindful229  (Amsterdam)  id 1005128
+    Mood: near closed minute here opened pricey moment #astronomy #marathon #birds
+    likes 38237, replies 1849, reposts 1484, impressions 1342588
+
+  2025-12-22 02:22  @crowd_sneakers259  (Amsterdam)  id 1031542
+    Update: friends again downtown closed great ever again quiet closed
+    likes 9980, replies 403, reposts 146, impressions 267620
+
+
+--- Amsterdam, since=1767000000 (2025-12-29 09:20 UTC)
+    9 posts in total, first 9:
+
+  2025-12-31 13:22  @morning_anime195  (Amsterdam)  id 1031101
+    Not gonna lie, cheap hidden here great amazing minute every fast place great weather closed #cycling #island #vinyl
+    likes 59, replies 3, reposts 1, impressions 1755
+
+  2025-12-31 04:46  @recommend_protest187  (Amsterdam)  id 1020294
+    Mood: closed busy together view morning planning worth around early rough amazing
+    likes 6876, replies 380, reposts 544, impressions 218872
+
+  2025-12-31 02:48  @trip_sourdough380  (Amsterdam)  id 1031361
+    Reminder: story downtown opened pricey worth busy local
+    likes 12, replies 0, reposts 0, impressions 444
+
+  2025-12-31 00:40  @huge_gym169  (Amsterdam)  id 1023950
+    Just fresh friends fast next trip old weird update hidden found huge moment #sourdough
+    likes 6361, replies 211, reposts 177, impressions 113221
+
+  2025-12-31 00:08  @pricey_minimal131  (Amsterdam)  id 1007378
+    Mood: empty morning thinking smooth view huge night view slow together #tea #language
+    likes 3514, replies 32, reposts 53, impressions 82783
+
+  2025-12-30 19:29  @fresh_tattoo378  (Amsterdam)  id 1000863
+    Not gonna lie, downtown found crowd night story new ticket early review #coworking #surf
+    likes 603, replies 7, reposts 71, impressions 19774
+
+  2025-12-30 12:24  @hidden_rustlang239  (Amsterdam)  id 1028139
+    Okay so pricey wandering fast minute thinking #coffee #nomad
+    likes 869, replies 46, reposts 22, impressions 12346
+
+  2025-12-29 20:14  @old_market125  (Amsterdam)  id 1020687
+    Hot take: new little every today empty #exam
+    likes 373, replies 7, reposts 23, impressions 12268
+
+  2025-12-29 19:30  @again_harbor24  (Amsterdam)  id 1002969
+    Hot take: crowd tiny tried busy together review place amazing downtown night gem quiet #kitchen #rooftop
+    likes 107, replies 3, reposts 9, impressions 3579
+
+
+--- Amsterdam, until=1767000000 (2025-12-29 09:20 UTC)
+    248 posts in total, first 20:
+
+  2025-12-28 14:58  @friends_rugby232  (Amsterdam)  id 1032532
+    Mood: new opened tiny around tried best weather #chess #pizza
+    likes 2707, replies 169, reposts 288, impressions 97571
+
+  2025-12-28 04:26  @old_tea385  (Amsterdam)  id 1008157
+    PSA: again someone great near crowd #rain
+    likes 1361, replies 100, reposts 95, impressions 21778
+
+  2025-12-28 01:51  @queue_padel203  (Amsterdam)  id 1039840
+    Not gonna lie, trip ticket morning hidden near someone gem queue empty today #climbing #poetry
+    likes 449, replies 5, reposts 9, impressions 12156
+
+  2025-12-27 20:10  @someone_recipe386  (Amsterdam)  id 1011762
+    Reminder: night slow friends together cheap near new night wandering review
+    likes 21230, replies 1553, reposts 870, impressions 672177
+
+  2025-12-27 19:20  @night_street126  (Amsterdam)  id 1000127
+    Hot take: place closed late thread warm huge
+    likes 9800, replies 752, reposts 783, impressions 235222
+
+  2025-12-27 16:31  @hidden_rustlang239  (Amsterdam)  id 1013403
+    Just rough here rough found someone recommend found best
+    likes 32, replies 1, reposts 2, impressions 448
+
+  2025-12-27 15:54  @ever_sushi94  (Amsterdam)  id 1022124
+    Update: new here great tiny view trip #climate
+    likes 8607, replies 71, reposts 263, impressions 99277
+
+  2025-12-27 07:02  @weather_orchestra68  (Amsterdam)  id 1029079
+    PSA: amazing gem update found wandering moment recommend warm ever #retro #forest
+    likes 6272, replies 307, reposts 205, impressions 227587
+
+  2025-12-27 00:29  @lost_barber358  (Amsterdam)  id 1004212
+    PSA: moving cold fresh minute about again huge busy local local gem fast #coffee #golf
+    likes 2770, replies 145, reposts 256, impressions 90821
+
+  2025-12-27 00:10  @perfect_gym381  (Amsterdam)  id 1008549
+    Okay so wandering closed honestly tried little worth morning update again fast downtown #campus #devops #coffee
+    likes 5091, replies 104, reposts 542, impressions 137162
+
+  2025-12-26 17:14  @together_minimal276  (Amsterdam)  id 1015678
+    Quick one: update opened cheap trip opened smooth moment again weather near #sourdough
+    likes 19788, replies 648, reposts 2359, impressions 401968
+
+  2025-12-26 13:15  @weird_salad124  (Amsterdam)  id 1000434
+    Reminder: review hidden early found worth here weird little again wandering about great #hotel
+    likes 8668, replies 255, reposts 119, impressions 286860
+
+  2025-12-25 10:01  @moving_solar186  (Amsterdam)  id 1031049
+    Just every rough morning weather today slow planning #books
+    likes 10010, replies 642, reposts 1150, impressions 359286
+
+  2025-12-24 00:01  @slow_wine293  (Amsterdam)  id 1007503
+    Not gonna lie, cheap story closed little hidden huge #dogs #coffee
+    likes 2, replies 0, reposts 0, impressions 460
+
+  2025-12-23 16:25  @again_rooftop394  (Amsterdam)  id 1007066
+    Okay so story warm morning tiny opened thread pricey moment #vegan
+    likes 99, replies 0, reposts 8, impressions 2040
+
+  2025-12-23 16:23  @worth_hotel328  (Amsterdam)  id 1038644
+    Hot take: queue busy thread hidden moving together fresh queue someone planning tiny perfect #beach #brunch
+    likes 16476, replies 291, reposts 601, impressions 186470
+
+  2025-12-23 12:10  @little_metro71  (Amsterdam)  id 1031123
+    Hot take: here slow local fast view opened tried fresh quiet #rugby
+    likes 2033, replies 38, reposts 109, impressions 19475
+
+  2025-12-23 03:50  @lost_poetry164  (Amsterdam)  id 1027255
+    Reminder: about empty slow together around local local hidden around tried great near #solar #ev
+    likes 63, replies 1, reposts 3, impressions 1878
+
+  2025-12-23 01:02  @closed_wine7  (Amsterdam)  id 1039354
+    Hot take: hidden hidden great queue empty ticket place gem gem view busy weird
+    likes 10823, replies 52, reposts 962, impressions 159027
+
+  2025-12-23 00:00  @great_pottery299  (Amsterdam)  id 1032018
+    Reminder: smooth smooth fast thread together opened weird great queue smooth empty
+    likes 1327, replies 55, reposts 29, impressions 17525
+
+
+--- "weather", until=1767000000 (16:53)
+    4580 posts in total, first 20:
+
+  2025-12-29 09:01  @local_kitchen27  (no place)  id 1036103
+    Okay so night night weather trip busy friends queue update trip #startup #sunrise #sourdough
+    likes 1373, replies 82, reposts 28, impressions 19883
+
+  2025-12-29 07:30  @near_craftbeer74  (no place)  id 1001803
+    PSA: new closed morning thread friends ticket best here morning weather gem #anime #vinyl
+    likes 9712, replies 529, reposts 21, impressions 171131
+
+  2025-12-29 07:17  @lost_coffee387  (Lima)  id 1006522
+    Honest review: lost cold trip pricey weather together fresh slow ever crowd busy
+    likes 34424, replies 336, reposts 807, impressions 1125409
+
+  2025-12-29 07:09  @next_golang144  (no place)  id 1021260
+    Honest review: weather next view place together again #espresso
+    likes 423, replies 23, reposts 16, impressions 10080
+
+  2025-12-29 06:56  @weird_astronomy300  (no place)  id 1008021
+    Not gonna lie, local best weather here old perfect
+    likes 14425, replies 94, reposts 471, impressions 153107
+
+  2025-12-29 05:58  @moment_sourdough121  (no place)  id 1005435
+    Hot take: opened hidden quiet near weather today rough honestly thinking honestly #cafe #kitchen
+    likes 5, replies 0, reposts 0, impressions 143
+
+  2025-12-29 05:54  @every_design98  (no place)  id 1023636
+    Mood: little moment amazing weather update fresh place huge new
+    likes 639, replies 5, reposts 68, impressions 14269
+
+  2025-12-29 05:09  @amazing_wildlife97  (Singapore)  id 1028701
+    Honest review: story huge minute weather huge lost old about local night #tennis
+    likes 30206, replies 784, reposts 2121, impressions 1011861
+
+  2025-12-29 05:04  @old_museum54  (Tokyo)  id 1004003
+    PSA: next gem weather again closed next fresh crowd early story together #vinyl
+    likes 3235, replies 146, reposts 107, impressions 57596
+
+  2025-12-29 04:59  @perfect_skate160  (no place)  id 1010445
+    Reminder: today finally next downtown weather about rough ticket
+    likes 12517, replies 174, reposts 253, impressions 106935
+
+  2025-12-29 04:57  @friends_learning123  (no place)  id 1022026
+    Reminder: downtown weather honestly crowd great view empty thinking cold minute someone empty #travel
+    likes 10577, replies 33, reposts 533, impressions 112497
+
+  2025-12-29 04:53  @cheap_design285  (no place)  id 1017416
+    Not gonna lie, slow weather little weather perfect wandering today moment finally closed pricey #vinyl #ramen #sourdough
+    likes 3148, replies 8, reposts 106, impressions 47199
+
+  2025-12-29 04:23  @closed_thesis289  (no place)  id 1027272
+    Okay so weird busy ticket place classic today weather great night #island #hotel #coworking
+    likes 3358, replies 52, reposts 254, impressions 39261
+
+  2025-12-29 03:57  @weather_terrace364  (no place)  id 1021937
+    PSA: worth around closed warm queue queue weather early gem moment moving wandering
+    likes 765, replies 13, reposts 35, impressions 10769
+
+  2025-12-29 03:52  @empty_cocktail31  (Denver)  id 1025193
+    Hot take: little planning rough little around slow little found weather planning view
+    likes 39959, replies 1931, reposts 3914, impressions 712386
+
+  2025-12-29 02:56  @warm_ev183  (no place)  id 1005774
+    Mood: cold cold amazing review review little together weather opened classic quiet
+    likes 7116, replies 378, reposts 497, impressions 241179
+
+  2025-12-29 02:55  @found_anime141  (no place)  id 1021759
+    Just smooth pricey weather ticket tiny planning tried rough
+    likes 4803, replies 225, reposts 265, impressions 151336
+
+  2025-12-29 02:29  @pricey_triathlon58  (no place)  id 1002636
+    Not gonna lie, weather found thread recommend amazing gem #design
+    likes 9878, replies 236, reposts 168, impressions 134125
+
+  2025-12-29 02:22  @lost_coffee387  (no place)  id 1037933
+    Not gonna lie, crowd best smooth around someone perfect view recommend next here great weather
+    likes 35947, replies 318, reposts 3390, impressions 1183522
+
+  2025-12-29 01:33  @tried_hostel194  (Bangkok)  id 1028300
+    Just weather worth trip moving tried found hidden every every again early #birds
+    likes 25834, replies 786, reposts 1636, impressions 531973

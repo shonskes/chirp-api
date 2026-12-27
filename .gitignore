@@ -1,2 +1,5 @@
 proxy_pool.txt
 .env
+*.har
+.obsidian/
+__pycache__/
