@@ -272,4 +272,7 @@ My API does this once per proxy (`app/session.py`, `app/boot.py`). The device fi
 - **A different device profile per proxy:** I tried this to get past the `device` limit. Every reply was fake (scores 8-21), so I went back to one device. The failed run at 16:42 in `live_results.txt` is this version.
 - **Searching for a user's posts:** by name, `user_id` and `author_id`, none worked.
 - **`/api/v1/export`:** it's in every search reply but the website never uses it. It could be a trap, so I didn't call it.
+
+
+## Future Ideas
 - To avoid rate limiting id try blackboxing more trying to see if I can maybe give some empty values in the fingerprint fields one by one or trying to understand how does it determine a real one or fake one. Id also take real ones from more devices and google ones to try to get at least 10 fingerprints. right now I don't like the fact that 10 different ips are using the exact same fingerprint and spamming requests it looks really suspicious.
